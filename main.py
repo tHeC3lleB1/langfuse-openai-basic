@@ -6,10 +6,9 @@ import httpx
 
 load_dotenv(override=True)
 
-# Set your Langfuse credentials - replace with your actual keys
-os.environ["LANGFUSE_PUBLIC_KEY"] = "pk-lf-your-public-key-here"
-os.environ["LANGFUSE_SECRET_KEY"] = "sk-lf-your-secret-key-here"
-os.environ["LANGFUSE_HOST"] = "https://cloud.langfuse.com"
+print("Langfuse Public Key:", os.getenv("LANGFUSE_PUBLIC_KEY"))
+print("Langfuse Secret Key:", os.getenv("LANGFUSE_SECRET_KEY"))
+print("Langfuse Host:", os.getenv("LANGFUSE_HOST"))
 
 #client = OpenAI(http_client=httpx.Client(verify=r"C:\\Temp\\zscaler_root.pem"))
 client = OpenAI(http_client=httpx.Client(verify=False)) 
@@ -30,7 +29,7 @@ def answer(question: str) -> str:
 
 if __name__ == "__main__":
     print("=== Example 1: Simple Chat ===")
-    print(answer("Tell me about Turkish Republic"))
+    print(answer("Tdo you know kalkan fish in Brack Sea"))
 
     print("\nCheck your traces at: https://cloud.langfuse.com")
     get_client().flush()    
